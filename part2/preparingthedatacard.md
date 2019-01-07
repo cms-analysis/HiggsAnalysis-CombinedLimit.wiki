@@ -140,7 +140,7 @@ There are two options for the interpolation algorithm in the "shape" uncertainty
 
 <details>
 <summary> <b>Show comparison</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part2/images/compare-shape-algo.png"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part2/images/compare-shape-algo.png"/> 
 
 </details>
 
@@ -289,8 +289,8 @@ a **RooExponential** of the form $e^{xp}$.
 
 <details>
 <summary> <b>Show Comparison</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part2/images/narrow.png" width="50%" height="50%"/>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part2/images/wide.png" width="50%" height="50%"/>
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part2/images/narrow.png" width="50%" height="50%"/>
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part2/images/wide.png" width="50%" height="50%"/>
 
 </details>
 
@@ -428,7 +428,7 @@ For complicated analyses or cases in which multiple datacards are needed (e.g. o
 <details>
 <summary><b>Show python script</b></summary>
 
-{% codesnippet "https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part2/runcard.py", language="python" %}{% endcodesnippet %}
+{% codesnippet "https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part2/runcard.py", language="python" %}{% endcodesnippet %}
 
 </details>
 

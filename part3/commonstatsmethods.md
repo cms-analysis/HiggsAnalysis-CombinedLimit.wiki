@@ -261,7 +261,7 @@ along with a plot of the posterior shown below. This is the same as the output f
 
 <details>
 <summary> <b>Show 1D posterior</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/bayes1D.png"  width="50%" height="50%"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/bayes1D.png"  width="50%" height="50%"/> 
 
 </details>
 
@@ -323,7 +323,7 @@ bayesPosterior2D("bayes2D","Posterior PDF")
 
 <details>
 <summary> <b>Show posterior</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/bayes2D.png"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/bayes2D.png"/> 
 
 </details>
 
@@ -593,7 +593,7 @@ If we use our [realistic-counting-experiment.txt](https://github.com/cms-analysi
 
 <details>
 <summary> <b>Show CL<sub>s</sub> vs r </b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/limit_scan.png"  width="50%" height="50%"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/limit_scan.png"  width="50%" height="50%"/> 
 
 </details>
 
@@ -702,13 +702,13 @@ By taking the total background, the total signal, and the data shapes from FitDi
 
 <details>
 <summary> <b>FitDiagnostics S+B fit</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/result_fitSB.png"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/result_fitSB.png"/> 
 
 </details>
 
 <details>
 <summary> <b>FitDiagnostics CR-only fit</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/result_fitCRonly.png"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/result_fitCRonly.png"/> 
 
 </details>
 
@@ -722,13 +722,13 @@ where the former gives the result for the S+B model, while the latter gives the 
 
 <details>
 <summary> <b>Goodness-of-fit for S+B model</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/gof_sb.png"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/gof_sb.png"/> 
 
 </details>
 
 <details>
 <summary> <b>Goodness-of-fit for CR-only model</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/gof_CRonly.png"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/gof_CRonly.png"/> 
  
 </details>
 
@@ -878,7 +878,7 @@ best_fit->SetMarkerSize(3); best_fit->SetMarkerStyle(34); best_fit->Draw("p same
 
 <details>
 <summary> <b>Show plot</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/nll2D.png" width="50%" height="50%"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/nll2D.png" width="50%" height="50%"/> 
 
 </details>
 
@@ -901,7 +901,7 @@ Below is a comparison in a likelihood scan, with 20 points, as a function of **`
 
 <details>
 <summary> <b>Show comparison</b> </summary>
-<img src="https://github.com/nucleosynthesis/HiggsAnalysis-CombinedLimit/blob/master/doc/part3/images/r_qqH.png" width="50%" height="50%"/> 
+<img src="https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/blob/81x-root606/doc/part3/images/r_qqH.png" width="50%" height="50%"/> 
 
 </details>
 
