@@ -17,8 +17,8 @@ The program will print out the result of the *two fits* performed with signal st
 | **`nuisances_prefit`** | `RooArgSet` containing the pre-fit values of the nuisance parameters, and their uncertainties from the external constraint terms only |
 | **`fit_b`** | `RooFitResult` object containing the outcome of the fit of the data with signal strength set to zero |
 | **`fit_s`** | `RooFitResult` object containing the outcome of the fit of the data with floating signal strength |
-| **`covariance_fit_s`** | `TH2D` Covariance matrix of the parameters in the fit with signal strength set to zero |
-| **`covariance_fit_b`** | `TH2D` Covariance matrix of the parameters in the fit with floating signal strength |
+| **`covariance_fit_s`** | `TH2D` Covariance matrix of the parameters in the fit with floating signal strength  |
+| **`covariance_fit_b`** | `TH2D` Covariance matrix of the parameters in the fit with signal strength set to zero |
 | **`tree_prefit`** | `TTree` of pre-fit nuisance parameter values and constraint terms (_In)|
 | **`tree_fit_sb`** | `TTree` of fitted nuisance parameter values and constraint terms (_In) with floating signal strength |
 | **`tree_fit_b`** | `TTree` of fitted nuisance parameter values and constraint terms (_In) with signal strength set to 0 |
