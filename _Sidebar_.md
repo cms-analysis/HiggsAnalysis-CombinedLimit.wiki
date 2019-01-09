@@ -26,7 +26,7 @@
       * [_Generic Minimizer Options_](runningthetool#generic-minimizer-options)
       * [_Output from Combine_](runningthetool#output-from-combine)
     * [Toy data Generation](runningthetool#toy-data-generation)
-      * [_Asimov datasets_](/runningthetool#asimov-datasets)
+      * [_Asimov datasets_](runningthetool#asimov-datasets)
       * [_Nuisance parameter Generation_](runningthetool#nuisance-parameter-generation)
       * [_Loading Snapshots_](runningthetool#loading-snapshots)
     * [combineTool for Job Submission](runningthetool#combinetool-for-job-submission)
