@@ -188,7 +188,9 @@ Exclusion regions can be made from the posterior once an ordering principle is d
 Below is a simple example script which can be used to plot the posterior distribution from these chains and calculate the *smallest* such region,
 
 <details>
+
 <summary><b>Show code</b></summary>
+
 ```python
 import ROOT
 
