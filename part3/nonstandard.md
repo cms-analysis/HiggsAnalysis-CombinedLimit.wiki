@@ -661,6 +661,10 @@ void examplews(){
     fOut->cd();
     wspace.Write();
 
+    // Clean up
+    fOut->Close();
+    fOut->Delete();
+
 }
 ```
 </details>
