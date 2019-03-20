@@ -1,19 +1,16 @@
-This page is work in progress
+This page is work in progress. 
+It will represent the status of the code after 102x PR is merged.
 
 Unfolding with combine
 ======================
 
 ## General introduction
-Many other resources are available to define in more detail what is unfolding, when to used it (or not), and what are the associated problematics. A usuful summary is available [here](https://twiki.cern.ch/twiki/bin/view/CMS/ScrecUnfolding).
-
-![text](http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2)
+Many other resources are available to define in more detail what is unfolding when to use it (or not), and what are the associated problematics. A useful summary is available at the [StatComm](https://twiki.cern.ch/twiki/bin/view/CMS/ScrecUnfolding) page.
 
 Unfolding or usmearing is the ``art'' of undo detector induced smearing effects, 
 in order to bring the observation to a prior theory level.
 
-Basic idea behind unfolding techniques is linearity, i.e., the possibility of describing 
-changes induced by the detector in the truth bin ![xi](http://chart.apis.google.com/chart?cht=tx&chl=x_i) through a linear relation of what happens 
-in the nearby truth-bins. Or in other words that we can model through probability ![pj](http://chart.apis.google.com/chart?cht=tx&chl=p_j) (independent of e.g. the content) 
+The basic idea behind unfolding techniques is linearity, i.e., the possibility of describing changes induced by the detector in the truth bin ![xi](http://chart.apis.google.com/chart?cht=tx&chl=x_i) through a linear relation of what happens in the nearby truth-bins. Or in other words that we can model through probability ![pj](http://chart.apis.google.com/chart?cht=tx&chl=p_j) (independent of e.g. the content) 
 the changes that the event falling in the truth bin ![xi](http://chart.apis.google.com/chart?cht=tx&chl=x_i) is reconstructed in the bin ![yj](http://chart.apis.google.com/chart?cht=tx&chl=y_j) (![](http://chart.apis.google.com/chart?cht=tx&chl=p_j=\tilde{R}_{ij}) )
 
 ![y=Rtx+b](http://chart.apis.google.com/chart?cht=tx&chl=y_{\mathrm{obs}}=\mathbf{\tilde{R}}\cdot{}x_{\mathrm{true}}%2Bb)
@@ -31,8 +28,8 @@ There are many software tools to perform unfolding and each of them as pro and c
 ## Likelihood based unfolding
 Why? 
 * because we want, because we can
-* because background subtraction and/or signal extraction are non trivial
-* because nuisances and correlations are non trivial 
+* because background subtraction and/or signal extraction are non-trivial
+* because nuisances and correlations are non-trivial 
 * because we want to profile nuisances ...
 
 How?
@@ -48,13 +45,13 @@ In more complex signal extraction, the likelihood may be written as a function o
 ![L](http://chart.apis.google.com/chart?cht=tx&chl=L=\prod_j\prod_k\mathcal{P}(y_{jk}|\sum_{i}%20x_{ik}%20R{ijk}%2Bb_j)) (TO CHECK)
 
 In practice we need to construct the ``response matrix'' and unroll it in the reconstructed bins:
-* Generator distribution, after the generator cut only. ![xtrue](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{true}})
+* Generator distribution, after the generator-cut only. ![xtrue](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{true}})
 * For each bin of the Generator distribution, the propagation to the reconstructed bins (corrected for efficiencies ...).
 * The propagation of the out-of-acceptance terms to the reconstructed level (if it is a fiducial measurement).
 
-For simple extraction and simple regularization multiple reconstructed bins can be patched together in a 1D distribution. (Reco-level plot)
+For simple extraction and simple regularization, multiple reconstructed bins can be patched together in a 1D distribution. (Reco-level plot)
 
-observation are now extracted through likelihood ratio profile:
+The observations are now extracted through likelihood ratio profile:
 ~~~bash
 text2workspace.py -m 125 --X-allow-no-background -o datacard.root datacard.txt
    -P HiggsAnalysis.CombinedLimit.PhysicsModel:multiSignalModel --PO map='.*GenBin0.*:r_Bin0[1,-1,20]' --PO map='.*GenBin1.*:r_Bin1[1,-1,20]' --PO map='.*GenBin2.*:r_Bin2[1,-1,20]' --PO map='.*GenBin3.*:r_Bin3[1,-1,20]' --PO map='.*GenBin4.*:r_Bin4[1,-1,20]'
@@ -69,16 +66,34 @@ for bin by bin use:
   -P HiggsAnalysis.CombinedLimit.PhysicsModel:multiSignalModel --PO map='.*RecoBin0.*:r_Bin0[1,-1,20]' --PO map='.*RecoBin1.*:r_Bin1[1,-1,20]' --PO map='.*RecoBin2.*:r_Bin2[1,-1,20]' --PO map='.*RecoBin3.*:r_Bin3[1,-1,20]' --PO map='.*RecoBin4.*:r_Bin4[1,-1,20]'
 ~~~
 
-Usually, observation are extracted for each bin, profiling all the others, and using 1-parameter MINOS approach for each bin.
-2D or 3D (or 100D if you have CPU power!)  likelihood  may also be possible. 
-Hesse can be run on the best fit to derive approximate correlation matrix.
+Usually, the observations are extracted for each bin, profiling all the others, and using a 1-parameter MINOS approach for each bin.
+2D or 3D (or 100D if you have CPU power!) likelihood may also be possible. 
+Hesse can be run on the best fit to derive an approximate correlation matrix.
 
 Given the true spectrum with the same MC ![xtrue](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{true}}), the observations are now, remembering that R includes corrected efficiency and acceptance factors:
 
 ![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}}=x_{\text{true}}*\mu_{\text{obs}})
 
-Nuisances can be added to the likelihood function and profiled in the usual way (like the mass of the resonance, ...). Theory uncertainty on the inclusive cross section are not present in ![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}}) but they are on ![muobs](http://chart.apis.google.com/chart?cht=tx&chl=\mu_{\text{obs}}), due to cancellation (correlation).
+Nuisances can be added to the likelihood function and profiled in the usual way (like the mass of the resonance, ...). Theory uncertainty on the inclusive cross section is not present in ![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}}) but they are on ![muobs](http://chart.apis.google.com/chart?cht=tx&chl=\mu_{\text{obs}}), due to cancellation (correlation). 
+This is why it is important to use the same MC-truth for the response matrix and the last rescaling. 
 
 ## Regularization 
+Regularization is used to stabilized unfolding. 
+The study of the regularization parameter needs to be performed with external softwares that thanks to some simplification are likely to be much faster.
+
+In order to apply regularization the simplest way in this framework is to apply a penalization term in the likelihood function (Tickonov regularization):
+
+![L](http://chart.apis.google.com/chart?cht=tx&chl=-2\ln%20L=-2\ln%20\mathcal{L}%2BP)
+
+where P is a linear operator. 
+Two different approaches are present.
+
+### SVD
+
+In the SVD approach -- described in the SVD paper -- the penalization term is put directly on the strength:
+![P](http://chart.apis.google.com/chart?cht=tx&chl=P=\left\|A\cdot\vec{\mu}\right\|^2)
+where L is usually the discrete curvature matrix. The penalization on the first derivatives for the first and last bin may be included or not. 
+
+![A](http://chart.apis.google.com/chart?cht=tx&chl=A=\left[\begin{array}{cccc}-1%26+1%26%26\\\\1%26-2+%26+1%26\\\\%26\dots%26\end{array}\right])
 
 ## Limitations
