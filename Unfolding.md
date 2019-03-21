@@ -7,7 +7,7 @@ Unfolding with combine
 ## General introduction
 Many other resources are available to define in more detail what is unfolding when to use it (or not), and what are the associated problematics. A useful summary is available at the [StatComm](https://twiki.cern.ch/twiki/bin/view/CMS/ScrecUnfolding) page.
 
-Unfolding or usmearing is the ``art'' of undo detector induced smearing effects, 
+Unfolding or usmearing is the ``art'' of undoing detector induced smearing effects, 
 in order to bring the observation to a prior theory level.
 
 The basic idea behind unfolding techniques is linearity, i.e., the possibility of describing changes induced by the detector in the truth bin ![xi](http://chart.apis.google.com/chart?cht=tx&chl=x_i) through a linear relation of what happens in the nearby truth-bins. Or in other words that we can model through probability ![pj](http://chart.apis.google.com/chart?cht=tx&chl=p_j) (independent of e.g. the content) 
@@ -25,7 +25,7 @@ There are many software tools to perform unfolding and each of them as pro and c
 * RooUnfold. Extension to ROOT, simple to use, can easily switch across regularization types
 * TUnfold. Embedded in ROOT.
 
-## Likelihood based unfolding
+## Likelihood-based unfolding
 Why? 
 * because we want, because we can
 * because background subtraction and/or signal extraction are non-trivial
@@ -79,7 +79,7 @@ This is why it is important to use the same MC-truth for the response matrix and
 
 ## Regularization 
 Regularization is used to stabilized unfolding. 
-The study of the regularization parameter needs to be performed with external softwares that thanks to some simplification are likely to be much faster.
+The study of the regularization parameter needs to be performed with external software that thanks to some simplification are likely to be much faster.
 
 In order to apply regularization the simplest way in this framework is to apply a penalization term in the likelihood function (Tickonov regularization):
 
@@ -91,9 +91,47 @@ Two different approaches are present.
 ### SVD
 
 In the SVD approach -- described in the SVD paper -- the penalization term is put directly on the strength:
-![P](http://chart.apis.google.com/chart?cht=tx&chl=P=\left\|A\cdot\vec{\mu}\right\|^2)
+![P](http://chart.apis.google.com/chart?cht=tx&chl=P=\tau\left\|A\cdot\vec{\mu}\right\|^2)
 where L is usually the discrete curvature matrix. The penalization on the first derivatives for the first and last bin may be included or not. 
 
 ![A](http://chart.apis.google.com/chart?cht=tx&chl=A=\left[\begin{array}{cccc}-1%26+1%26%26\\\\1%26-2+%26+1%26\\\\%26\dots%26\end{array}\right])
 
+In order to implement such a regularization technique, we modify the likelihood in order to have a constraint (one for each raw of the product) [!Amu](http://chart.apis.google.com/chart?cht=tx&chl=A\cdot\mu), adding in the datacards:
+
+> constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
+
+The valid syntax are:
+
+>nuis_name constr formula [dependands] value
+>nuis_name constr formula [dependends] variable
+
+The possibility of specifying the dependands is kept for complicate cases, where potentially the scripts do not figure them out automatically. Examples of the syntax are:
+>constr1 constr r_bin0-r_bin1 0.01
+>constr1 constr r_bin0-r_bin1 delta[0.01]
+>constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} 0.01
+>constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} delta[0.01]
+
+The strength of the regularization is here in the form of ![sigma](http://chart.apis.google.com/chart?cht=tx&chl=\sigma=\frac{1}{2.\tau})
+
+### TUnfold
+
+The Tikhonov regularization as implemented in TUnfold uses the MC information or the densities (prediction over bin width) as a bias vector. In order to give to combine with the necessary information, each reco-bin needs to be implemented independently to access the observed normalization in the minimization (![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}})). A example of this implementation can be:
+
+> constr1 constr (r_Bin0-1.)*(shapeSig_GenBin0_RecoBin0__norm+shapeSig_GenBin0_RecoBin1__norm+shapeSig_GenBin0_RecoBin2__norm+shapeSig_GenBin0_RecoBin3__norm+shapeSig_GenBin0_RecoBin4__norm)+r_Bin2*(shapeSig_GenBin2_RecoBin0__norm+shapeSig_GenBin2_RecoBin1__norm+shapeSig_GenBin2_RecoBin2__norm+shapeSig_GenBin2_RecoBin3__norm+shapeSig_GenBin2_RecoBin4__norm)-2*r_Bin1*(shapeSig_GenBin1_RecoBin0__norm+shapeSig_GenBin1_RecoBin1__norm+shapeSig_GenBin1_RecoBin2__norm+shapeSig_GenBin1_RecoBin3__norm+shapeSig_GenBin1_RecoBin4__norm) delta[0.03]
+
+An example of the two methods can be found in:
+[data/tutorials/regularization](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/tree/81x-root606/data/tutorials/regularization)
+where two scripts:
+
+~~~bash
+python createWs.py [-r]
+~~~
+demonstrate a simple datacard creation and fit with and without regularization, while:
+
+~~~bash
+python makeModel.py
+~~~
+create a more complex datacard with the two regularization scheme implemented (but needs to be activated/uncomment)
+
 ## Limitations
+Currently, no automatic study of the regularization strength is implemented. 
