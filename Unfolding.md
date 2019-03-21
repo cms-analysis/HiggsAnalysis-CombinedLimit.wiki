@@ -150,5 +150,5 @@ Currently, no automatic study of the regularization strength is implemented.
 
 ## Presentations
 * [Stat.Comm.Workshop](https://indico.cern.ch/event/320358/contributions/742080/attachments/617926/850234/2014_05_26_UnfoldingWorkshopHgg.pdf)
-* [LHCHGXSWG](https://indico.cern.ch/event/399923/contributions/956409/attachments/800899/1097609/2015_06_24_LHCXSWG.pdf#search=Marini%20AND%20StartDate%3E%3D2015-06-24%20AND%20EndDate%3C%3D2015-06-24)
+* [LHCHGXSWG](https://indico.cern.ch/event/399923/contributions/956409/attachments/800899/1097609/2015_06_24_LHCXSWG.pdf#search=Marini%20AND%20StartDate%3E%3D2015-06-24%20AND%20EndDate%3C%3D2015-06-24) [LHCHGKSWG](https://indico.cern.ch/event/460180/contributions/1974526/attachments/1195499/1737116/2015_11_27_LHCXSWG.pdf#search=Marini%20AND%20StartDate%3E%3D2015-11-27%20AND%20EndDate%3C%3D2015-11-27)
 * [Statcom](https://indico.cern.ch/event/677948/contributions/2776486/)
