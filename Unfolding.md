@@ -96,7 +96,7 @@ where L is usually the discrete curvature matrix. The penalization on the first 
 
 ![A](http://chart.apis.google.com/chart?cht=tx&chl=A=\left[\begin{array}{cccc}-1%26+1%26%26\\\\1%26-2+%26+1%26\\\\%26\dots%26\end{array}\right])
 
-In order to implement such a regularization technique, we modify the likelihood in order to have a constraint (one for each raw of the product) [!Amu](http://chart.apis.google.com/chart?cht=tx&chl=A\cdot\mu), adding in the datacards:
+In order to implement such a regularization technique, we modify the likelihood in order to have a constraint (one for each raw of the product) ![Amu](http://chart.apis.google.com/chart?cht=tx&chl=A\cdot\mu), adding in the datacards:
 
 ~~~
 constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
@@ -118,7 +118,10 @@ The strength of the regularization is here in the form of ![sigma](http://chart.
 
 ### TUnfold
 
-The Tikhonov regularization as implemented in TUnfold uses the MC information or the densities (prediction over bin width) as a bias vector. In order to give to combine with the necessary information, each reco-bin needs to be implemented independently to access the observed normalization in the minimization (![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}})). A example of this implementation can be:
+The Tikhonov regularization as implemented in TUnfold uses the MC information or the densities (prediction over bin width) as a bias vector. In order to give to combine with the necessary information, each reco-bin needs to be implemented independently to access the observed normalization in the minimization (![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}})). 
+In this case the bias vector is ![xobs-xtrue](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}}-x_{\text{true}})
+
+An example of this implementation can be:
 
 ~~~
 constr1 constr (r_Bin0-1.)*(shapeSig_GenBin0_RecoBin0__norm+shapeSig_GenBin0_RecoBin1__norm+shapeSig_GenBin0_RecoBin2__norm+shapeSig_GenBin0_RecoBin3__norm+shapeSig_GenBin0_RecoBin4__norm)+(r_Bin2-1.)*(shapeSig_GenBin2_RecoBin0__norm+shapeSig_GenBin2_RecoBin1__norm+shapeSig_GenBin2_RecoBin2__norm+shapeSig_GenBin2_RecoBin3__norm+shapeSig_GenBin2_RecoBin4__norm)-2*(r_Bin1-1.)*(shapeSig_GenBin1_RecoBin0__norm+shapeSig_GenBin1_RecoBin1__norm+shapeSig_GenBin1_RecoBin2__norm+shapeSig_GenBin1_RecoBin3__norm+shapeSig_GenBin1_RecoBin4__norm) {r_Bin0,r_Bin1,r_Bin2,shapeSig_GenBin1_RecoBin0__norm,shapeSig_GenBin0_RecoBin0__norm,shapeSig_GenBin2_RecoBin0__norm,shapeSig_GenBin1_RecoBin1__norm,shapeSig_GenBin0_RecoBin1__norm,shapeSig_GenBin2_RecoBin1__norm,shapeSig_GenBin1_RecoBin2__norm,shapeSig_GenBin0_RecoBin2__norm,shapeSig_GenBin2_RecoBin2__norm,shapeSig_GenBin1_RecoBin3__norm,shapeSig_GenBin0_RecoBin3__norm,shapeSig_GenBin2_RecoBin3__norm,shapeSig_GenBin1_RecoBin4__norm,shapeSig_GenBin0_RecoBin4__norm,shapeSig_GenBin2_RecoBin4__norm} delta[0.03]
@@ -140,3 +143,5 @@ create a more complex datacard with the two regularization scheme implemented (b
 
 ## Limitations
 Currently, no automatic study of the regularization strength is implemented. 
+
+## Presentations
