@@ -61,8 +61,8 @@ text2workspace.py -m 125 --X-allow-no-background -o datacard.root datacard.txt
 ~~~
 
 Notice that switching to the so called bin-by-bin (strongly discouraged except for tests) it is also quite easy:
-~~~bash
 for bin by bin use:
+~~~bash
   -P HiggsAnalysis.CombinedLimit.PhysicsModel:multiSignalModel --PO map='.*RecoBin0.*:r_Bin0[1,-1,20]' --PO map='.*RecoBin1.*:r_Bin1[1,-1,20]' --PO map='.*RecoBin2.*:r_Bin2[1,-1,20]' --PO map='.*RecoBin3.*:r_Bin3[1,-1,20]' --PO map='.*RecoBin4.*:r_Bin4[1,-1,20]'
 ~~~
 
@@ -92,7 +92,7 @@ Two different approaches are present.
 
 In the SVD approach -- described in the SVD paper -- the penalization term is put directly on the strength:
 ![P](http://chart.apis.google.com/chart?cht=tx&chl=P=\tau\left\|A\cdot\vec{\mu}\right\|^2)
-where L is usually the discrete curvature matrix. The penalization on the first derivatives for the first and last bin may be included or not. 
+where A is usually the discrete curvature matrix. The penalization on the first derivatives for the first and last bin may be included or not. 
 
 ![A](http://chart.apis.google.com/chart?cht=tx&chl=A=\left[\begin{array}{cccc}-1%26+1%26%26\\\\1%26-2+%26+1%26\\\\%26\dots%26\end{array}\right])
 
@@ -104,17 +104,21 @@ constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
 
 The valid syntax are:
 
->nuis_name constr formula [dependands] value
->nuis_name constr formula [dependends] variable
+~~~
+nuis_name constr formula [dependands] value
+nuis_name constr formula [dependends] variable
+~~~
 
 The possibility of specifying the dependands is kept for complicate cases, where potentially the scripts do not figure them out automatically. Examples of the syntax are:
 
->constr1 constr r_bin0-r_bin1 0.01
->constr1 constr r_bin0-r_bin1 delta[0.01]
->constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} 0.01
->constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} delta[0.01]
+~~~
+constr1 constr r_bin0-r_bin1 0.01
+constr1 constr r_bin0-r_bin1 delta[0.01]
+constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} 0.01
+constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} delta[0.01]
+~~~
 
-The strength of the regularization is here in the form of ![sigma](http://chart.apis.google.com/chart?cht=tx&chl=\sigma=\frac{1}{2.\tau})
+The strength of the regularization is here in the form of ![sigma](http://chart.apis.google.com/chart?cht=tx&chl=\sigma=\frac{1}{2.\tau})(TOCHECK)
 
 ### TUnfold
 
@@ -145,3 +149,6 @@ create a more complex datacard with the two regularization scheme implemented (b
 Currently, no automatic study of the regularization strength is implemented. 
 
 ## Presentations
+* [Stat.Comm.Workshop](https://indico.cern.ch/event/320358/contributions/742080/attachments/617926/850234/2014_05_26_UnfoldingWorkshopHgg.pdf)
+* [LHCHGXSWG](https://indico.cern.ch/event/399923/contributions/956409/attachments/800899/1097609/2015_06_24_LHCXSWG.pdf#search=Marini%20AND%20StartDate%3E%3D2015-06-24%20AND%20EndDate%3C%3D2015-06-24)
+* [Statcom](https://indico.cern.ch/event/677948/contributions/2776486/)
