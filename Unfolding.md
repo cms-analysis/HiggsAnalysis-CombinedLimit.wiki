@@ -98,7 +98,9 @@ where L is usually the discrete curvature matrix. The penalization on the first 
 
 In order to implement such a regularization technique, we modify the likelihood in order to have a constraint (one for each raw of the product) [!Amu](http://chart.apis.google.com/chart?cht=tx&chl=A\cdot\mu), adding in the datacards:
 
-> constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
+~~~
+constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
+~~~
 
 The valid syntax are:
 
@@ -106,6 +108,7 @@ The valid syntax are:
 >nuis_name constr formula [dependends] variable
 
 The possibility of specifying the dependands is kept for complicate cases, where potentially the scripts do not figure them out automatically. Examples of the syntax are:
+
 >constr1 constr r_bin0-r_bin1 0.01
 >constr1 constr r_bin0-r_bin1 delta[0.01]
 >constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} 0.01
@@ -117,7 +120,9 @@ The strength of the regularization is here in the form of ![sigma](http://chart.
 
 The Tikhonov regularization as implemented in TUnfold uses the MC information or the densities (prediction over bin width) as a bias vector. In order to give to combine with the necessary information, each reco-bin needs to be implemented independently to access the observed normalization in the minimization (![xobs](http://chart.apis.google.com/chart?cht=tx&chl=x_{\text{obs}})). A example of this implementation can be:
 
-> constr1 constr (r_Bin0-1.)*(shapeSig_GenBin0_RecoBin0__norm+shapeSig_GenBin0_RecoBin1__norm+shapeSig_GenBin0_RecoBin2__norm+shapeSig_GenBin0_RecoBin3__norm+shapeSig_GenBin0_RecoBin4__norm)+r_Bin2*(shapeSig_GenBin2_RecoBin0__norm+shapeSig_GenBin2_RecoBin1__norm+shapeSig_GenBin2_RecoBin2__norm+shapeSig_GenBin2_RecoBin3__norm+shapeSig_GenBin2_RecoBin4__norm)-2*r_Bin1*(shapeSig_GenBin1_RecoBin0__norm+shapeSig_GenBin1_RecoBin1__norm+shapeSig_GenBin1_RecoBin2__norm+shapeSig_GenBin1_RecoBin3__norm+shapeSig_GenBin1_RecoBin4__norm) delta[0.03]
+~~~
+constr1 constr (r_Bin0-1.)*(shapeSig_GenBin0_RecoBin0__norm+shapeSig_GenBin0_RecoBin1__norm+shapeSig_GenBin0_RecoBin2__norm+shapeSig_GenBin0_RecoBin3__norm+shapeSig_GenBin0_RecoBin4__norm)+(r_Bin2-1.)*(shapeSig_GenBin2_RecoBin0__norm+shapeSig_GenBin2_RecoBin1__norm+shapeSig_GenBin2_RecoBin2__norm+shapeSig_GenBin2_RecoBin3__norm+shapeSig_GenBin2_RecoBin4__norm)-2*(r_Bin1-1.)*(shapeSig_GenBin1_RecoBin0__norm+shapeSig_GenBin1_RecoBin1__norm+shapeSig_GenBin1_RecoBin2__norm+shapeSig_GenBin1_RecoBin3__norm+shapeSig_GenBin1_RecoBin4__norm) {r_Bin0,r_Bin1,r_Bin2,shapeSig_GenBin1_RecoBin0__norm,shapeSig_GenBin0_RecoBin0__norm,shapeSig_GenBin2_RecoBin0__norm,shapeSig_GenBin1_RecoBin1__norm,shapeSig_GenBin0_RecoBin1__norm,shapeSig_GenBin2_RecoBin1__norm,shapeSig_GenBin1_RecoBin2__norm,shapeSig_GenBin0_RecoBin2__norm,shapeSig_GenBin2_RecoBin2__norm,shapeSig_GenBin1_RecoBin3__norm,shapeSig_GenBin0_RecoBin3__norm,shapeSig_GenBin2_RecoBin3__norm,shapeSig_GenBin1_RecoBin4__norm,shapeSig_GenBin0_RecoBin4__norm,shapeSig_GenBin2_RecoBin4__norm} delta[0.03]
+~~~
 
 An example of the two methods can be found in:
 [data/tutorials/regularization](https://github.com/cms-analysis/HiggsAnalysis-CombinedLimit/tree/81x-root606/data/tutorials/regularization)
