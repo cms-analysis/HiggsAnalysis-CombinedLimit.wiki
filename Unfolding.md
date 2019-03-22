@@ -96,7 +96,7 @@ where A is usually the discrete curvature matrix. The penalization on the first 
 
 ![A](http://chart.apis.google.com/chart?cht=tx&chl=A=\left[\begin{array}{cccc}-1%26+1%26%26\\\\1%26-2+%26+1%26\\\\%26\dots%26\end{array}\right])
 
-In order to implement such a regularization technique, we modify the likelihood in order to have a constraint (one for each raw of the product) ![Amu](http://chart.apis.google.com/chart?cht=tx&chl=A\cdot\mu), adding in the datacards:
+In order to implement such a regularization technique, we modify the likelihood in order to have a constraint (one for each row of the product) ![Amu](http://chart.apis.google.com/chart?cht=tx&chl=A\cdot\mu), by adding to the datacards:
 
 ~~~
 constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
