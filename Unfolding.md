@@ -105,17 +105,21 @@ constr1 constr r_Bin0+r_Bin2-2*r_Bin1 0.001
 The valid syntax are:
 
 ~~~
-nuis_name constr formula [dependands] value
-nuis_name constr formula [dependends] variable
+nuis_name constr formula [dependents] value
+nuis_name constr formula [dependents] variable
 ~~~
 
-The possibility of specifying the dependands is kept for complicate cases, where potentially the scripts do not figure them out automatically. Examples of the syntax are:
+The formula can be specified with the parameters or the positional calculation, the dependents (optional) can be defined with or w/o the graphs, and the strength as a variable/new variable or value.
+
+The possibility of specifying the dependands is kept for complicate cases, 
+where potentially the scripts do not figure them out automatically or when the positional formula is preferred. Examples of the syntax are:
 
 ~~~
 constr1 constr r_bin0-r_bin1 0.01
 constr1 constr r_bin0-r_bin1 delta[0.01]
-constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} 0.01
+constr1 constr r_bin0+r_bin1 r_bin0,r_bin1 0.01
 constr1 constr r_bin0+r_bin1 {r_bin0,r_bin1} delta[0.01]
+constr1 constr @0-2*@2+@1 r_Bin0,r_Bin1,r_Bin2 delta[0.03]
 ~~~
 
 The strength of the regularization is here in the form of ![sigma](http://chart.apis.google.com/chart?cht=tx&chl=\sigma=\frac{1}{2.\tau})(TOCHECK)
